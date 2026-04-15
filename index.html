@@ -23,7 +23,7 @@
       min-height: 100vh;
     }
 
-    /* Header */
+    /* ── Header ── */
     .header {
       background: #0a0a0a;
       padding: 56px 64px 48px;
@@ -73,7 +73,7 @@
       font-weight: 400;
     }
 
-    /* Grid */
+    /* ── Grid ── */
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -83,7 +83,7 @@
       border-top: 1px solid #1c1c1c;
     }
 
-    /* Cards */
+    /* ── Cards ── */
     .card {
       background: #0a0a0a;
       padding: 52px 56px 56px;
@@ -115,7 +115,7 @@
       grid-row: 3;
     }
 
-    /* Section Number */
+    /* ── Section Number ── */
     .card-number {
       font-family: 'Space Mono', monospace;
       font-size: 130px;
@@ -134,7 +134,7 @@
       color: #dedad4;
     }
 
-    /* Card Label */
+    /* ── Card Label ── */
     .card-label {
       font-family: 'Space Mono', monospace;
       font-size: 18px;
@@ -149,7 +149,7 @@
       color: #666;
     }
 
-    /* Card Title */
+    /* ── Card Title ── */
     .card-title {
       font-size: 32px;
       font-weight: 500;
@@ -165,7 +165,7 @@
       color: #0a0a0a;
     }
 
-    /* Card Body */
+    /* ── Card Body ── */
     .card-body {
       font-size: 15.5px;
       line-height: 1.75;
@@ -186,7 +186,7 @@
       margin-top: 28px;
     }
 
-    /* Bullet List */
+    /* ── Bullet List ── */
     .card-body ul {
       list-style: none;
       margin-top: 4px;
@@ -206,14 +206,14 @@
     }
 
     .card-body ul li::before {
-      content: '-';
+      content: '—';
       position: absolute;
       left: 0;
       color: #282828;
       font-family: 'Space Mono', monospace;
     }
 
-    /* Footer strip */
+    /* ── Footer strip ── */
     .footer {
       background: #0a0a0a;
       border-top: 1px solid #1c1c1c;
@@ -236,7 +236,7 @@
       color: #2a2a2a;
     }
 
-    /* Location Guide */
+    /* -- Location Guide -- */
     .location-guide {
       background: #0a0a0a;
       border-top: 1px solid #1c1c1c;
@@ -318,6 +318,15 @@
       display: flex;
       align-items: flex-end;
       padding: 20px;
+    }
+
+    .location-photo-placeholder {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f0ede8;
+      opacity: 0.92;
     }
 
     .location-photo-image {
@@ -466,7 +475,7 @@
       }
     }
 
-    /* Print */
+    /* ── Print ── */
     @media print {
       html,
       body,
@@ -528,7 +537,7 @@
 
   <header class="header">
     <div class="header-left">
-      <p class="brand">SurgPrep - Student Orientation Guide</p>
+      <p class="brand">SurgPrep — Student Orientation Guide</p>
       <h1 class="title">Welcome.</h1>
     </div>
     <div class="header-right">
@@ -538,33 +547,36 @@
       </div>
       <div class="meta-block">
         <p class="meta-label">Contact</p>
-        <p class="meta-value">Dr. Kane - (773) 865-9088</p>
+        <p class="meta-value">Dr. Kane · (773) 865-9088</p>
       </div>
     </div>
   </header>
 
   <main class="grid">
 
+    <!-- 01 About the Facility -->
     <div class="card">
       <span class="card-number">01</span>
       <span class="card-label">Overview</span>
       <h2 class="card-title">About the<br>Facility</h2>
       <div class="card-body">
         <p>Associated Surgical Center is a private facility. SurgPrep has been granted access to provide one-on-one surgical training here.</p>
-        <p>Please treat this environment with the professionalism it deserves at all times. You are a guest - act accordingly.</p>
+        <p>Please treat this environment with the professionalism it deserves at all times. You are a guest — act accordingly.</p>
       </div>
     </div>
 
+    <!-- 02 Parking -->
     <div class="card">
       <span class="card-number">02</span>
       <span class="card-label">Arrival</span>
       <h2 class="card-title">Parking</h2>
       <div class="card-body">
-        <p>Do not park in the front-row spaces closest to the street - those are reserved for surgeons and staff only.</p>
+        <p>Do not park in the front-row spaces closest to the street — those are reserved for surgeons and staff only.</p>
         <p>Additional parking is available throughout the remainder of the lot.</p>
       </div>
     </div>
 
+    <!-- 03 What to Wear — light card, short -->
     <div class="card light short-left dress-code-card">
       <span class="card-number">03</span>
       <span class="card-label">Dress Code</span>
@@ -575,6 +587,7 @@
       </div>
     </div>
 
+    <!-- 04 What to Know — tall right column -->
     <div class="card tall-right">
       <span class="card-number">04</span>
       <span class="card-label">Preparation</span>
@@ -582,10 +595,10 @@
       <div class="card-body">
         <ul>
           <li>Be on time or early. Late arrivals must wait for the next surgical case to begin or until Dr. Kane or Dr. Monarca locates you. You will not enter an OR without being invited.</li>
-          <li>Review scrubbing, gowning, and gloving before your first day. Watch a YouTube video - hands-on instruction will follow, but familiarity helps.</li>
+          <li>Review scrubbing, gowning, and gloving before your first day. Watch a YouTube video — hands-on instruction will follow, but familiarity helps.</li>
           <li>Bring a photo ID. A hospital or student ID is acceptable.</li>
           <li>Lunch is provided daily. Please clean up after yourself.</li>
-          <li>Case assignments are coordinated by Dr. Kane and Dr. Monarca. Not every surgeon accepts students - be patient and professional.</li>
+          <li>Case assignments are coordinated by Dr. Kane and Dr. Monarca. Not every surgeon accepts students — be patient and professional.</li>
           <li>Check the following day's schedule each evening. Look up the procedure so you know what to expect going in.</li>
           <li>Keep documentation on your phone at all times: malpractice insurance and proof of immunizations, including Hepatitis.</li>
           <li>Log every case you participate in, whether observing or scrubbing. SurgPrep will certify your case log.</li>
@@ -593,6 +606,7 @@
       </div>
     </div>
 
+    <!-- 05 Professionalism — bottom left -->
     <div class="card bottom-left">
       <span class="card-number">05</span>
       <span class="card-label">A Final Note</span>
@@ -607,7 +621,7 @@
 
   <footer class="footer">
     <span class="footer-brand">SurgPrep</span>
-    <span class="footer-note">Associated Surgical Center - Arlington Heights, IL</span>
+    <span class="footer-note">Associated Surgical Center · Arlington Heights, IL</span>
   </footer>
 
   <section class="location-guide">
@@ -616,13 +630,13 @@
         <p class="location-guide-kicker">Location Guide</p>
         <h2 class="location-guide-title">Where to Meet</h2>
       </div>
-      <p class="location-guide-intro">This second page is set up for arrival photos and a simple meeting flow.</p>
+      <p class="location-guide-intro">This second page is set up for arrival photos and a simple meeting flow. Swap the placeholders below with real location images so students can recognize the correct entrance and waiting area before they arrive.</p>
     </div>
 
     <div class="location-photo-grid">
       <article class="location-photo-card">
         <div class="location-photo-frame">
-          <img src="assets/associated-surgical-center-building-entrance.jpg" alt="Exterior building entrance at Associated Surgical Center" class="location-photo-image">
+          <img src="assets/associated-surgical-center-building-entrance-web.jpg" alt="Exterior building entrance at Associated Surgical Center" class="location-photo-image">
         </div>
         <div class="location-photo-copy">
           <span class="location-photo-label">Photo 01</span>
@@ -633,7 +647,7 @@
 
       <article class="location-photo-card">
         <div class="location-photo-frame">
-          <img src="assets/associated-surgical-center-parking-reference.png" alt="Street view of the parking lot entrance at Associated Surgical Center" class="location-photo-image">
+          <img src="assets/associated-surgical-center-parking-reference-web.jpg" alt="Street view of the parking lot entrance at Associated Surgical Center" class="location-photo-image">
         </div>
         <div class="location-photo-copy">
           <span class="location-photo-label">Photo 02</span>
@@ -644,7 +658,7 @@
 
       <article class="location-photo-card">
         <div class="location-photo-frame">
-          <img src="assets/associated-surgical-center-lobby.jpg" alt="Lobby waiting area at Associated Surgical Center" class="location-photo-image lobby-photo">
+          <img src="assets/associated-surgical-center-lobby-web.jpg" alt="Lobby waiting area at Associated Surgical Center" class="location-photo-image lobby-photo">
         </div>
         <div class="location-photo-copy">
           <span class="location-photo-label">Photo 03</span>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to SurgPrep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background: #0a0a0a;
+    }
+
+    body {
+      color: #f0ede8;
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: #0a0a0a;
+      padding: 56px 64px 48px;
+      border-bottom: 1px solid #1c1c1c;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-left .brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #F37022;
+      margin-bottom: 20px;
+    }
+
+    .header-left .title {
+      font-size: 80px;
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #f0ede8;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .header-right .meta-block {
+      margin-bottom: 16px;
+    }
+
+    .header-right .meta-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #F37022;
+      margin-bottom: 4px;
+    }
+
+    .header-right .meta-value {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 400;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      background: #1c1c1c;
+      gap: 1px;
+      border-top: 1px solid #1c1c1c;
+    }
+
+    /* Cards */
+    .card {
+      background: #0a0a0a;
+      padding: 52px 56px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.light {
+      background: #f0ede8;
+      color: #0a0a0a;
+    }
+
+    .card.full {
+      grid-column: 1 / -1;
+    }
+
+    .card.tall-right {
+      grid-column: 2;
+      grid-row: 2 / 4;
+    }
+
+    .card.short-left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .card.bottom-left {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    /* Section Number */
+    .card-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 130px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      position: absolute;
+      top: 16px;
+      right: 36px;
+      color: #161616;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .card.light .card-number {
+      color: #dedad4;
+    }
+
+    /* Card Label */
+    .card-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b8b8b8;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card.light .card-label {
+      color: #666;
+    }
+
+    /* Card Title */
+    .card-title {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #f0ede8;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card.light .card-title {
+      color: #0a0a0a;
+    }
+
+    /* Card Body */
+    .card-body {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #aaa;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card.light .card-body {
+      color: #333;
+    }
+
+    .card-body p + p {
+      margin-top: 12px;
+    }
+
+    .dress-code-card .card-body p + p {
+      margin-top: 28px;
+    }
+
+    /* Bullet List */
+    .card-body ul {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .card-body ul li {
+      padding: 13px 0 13px 20px;
+      border-top: 1px solid #1a1a1a;
+      position: relative;
+      color: #aaa;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .card-body ul li:last-child {
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .card-body ul li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: #282828;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Footer strip */
+    .footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1c1c1c;
+      padding: 20px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #2a2a2a;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: #2a2a2a;
+    }
+
+    /* Location Guide */
+    .location-guide {
+      background: #0a0a0a;
+      border-top: 1px solid #1c1c1c;
+      padding: 56px 64px 64px;
+    }
+
+    .location-guide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1c1c1c;
+    }
+
+    .location-guide-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #F37022;
+      margin-bottom: 16px;
+    }
+
+    .location-guide-title {
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #f0ede8;
+    }
+
+    .location-guide-intro {
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #aaa;
+    }
+
+    .location-photo-grid,
+    .meeting-grid {
+      display: grid;
+      gap: 1px;
+      background: #1c1c1c;
+      margin-top: 32px;
+    }
+
+    .location-photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .meeting-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .location-photo-card,
+    .meeting-card {
+      background: #0a0a0a;
+    }
+
+    .meeting-card.light {
+      background: #f0ede8;
+      color: #0a0a0a;
+    }
+
+    .location-photo-frame {
+      aspect-ratio: 4 / 3;
+      border-bottom: 1px solid #1c1c1c;
+      background:
+        linear-gradient(135deg, rgba(243, 112, 34, 0.16), rgba(243, 112, 34, 0.02)),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03) 0,
+          rgba(255, 255, 255, 0.03) 18px,
+          rgba(255, 255, 255, 0.01) 18px,
+          rgba(255, 255, 255, 0.01) 36px
+        ),
+        #121212;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .location-photo-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .location-photo-image.lobby-photo {
+      object-position: left center;
+    }
+
+    .location-photo-copy,
+    .meeting-card-copy {
+      padding: 24px 24px 28px;
+    }
+
+    .location-photo-label,
+    .meeting-card .card-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #7a7a7a;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .meeting-card.light .card-label {
+      color: #666;
+    }
+
+    .location-photo-title,
+    .meeting-card-title {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #f0ede8;
+      margin-bottom: 12px;
+    }
+
+    .meeting-card.light .meeting-card-title {
+      color: #0a0a0a;
+    }
+
+    .location-photo-note,
+    .meeting-card-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #9b9b9b;
+    }
+
+    .meeting-card.light .meeting-card-body {
+      color: #333;
+    }
+
+    .meeting-card-body p + p {
+      margin-top: 12px;
+    }
+
+    .meeting-card-body ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .meeting-card-body li {
+      padding: 12px 0 12px 20px;
+      border-top: 1px solid #1f1f1f;
+      position: relative;
+    }
+
+    .meeting-card.light .meeting-card-body li {
+      border-top-color: #d6d1cb;
+    }
+
+    .meeting-card-body li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      color: #F37022;
+      font-family: 'Space Mono', monospace;
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        padding: 40px 24px 32px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+      }
+
+      .header-left .title {
+        font-size: 54px;
+      }
+
+      .header-right {
+        text-align: left;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+
+      .card,
+      .card.short-left,
+      .card.tall-right,
+      .card.bottom-left {
+        grid-column: auto;
+        grid-row: auto;
+        padding: 36px 24px 40px;
+      }
+
+      .card-number {
+        font-size: 96px;
+        top: 18px;
+        right: 20px;
+      }
+
+      .footer,
+      .location-guide {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .location-guide-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .location-guide-title {
+        font-size: 42px;
+      }
+
+      .location-photo-grid,
+      .meeting-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      html,
+      body,
+      .header,
+      .grid,
+      .card,
+      .card.light,
+      .footer,
+      .location-guide,
+      .location-photo-card,
+      .meeting-card,
+      .meeting-card.light {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body,
+      .header,
+      .footer {
+        background: #0a0a0a !important;
+      }
+
+      .grid {
+        background: #1c1c1c !important;
+      }
+
+      .location-guide {
+        background: #0a0a0a !important;
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .location-photo-grid,
+      .meeting-grid {
+        background: #1c1c1c !important;
+      }
+
+      .card {
+        background: #0a0a0a !important;
+      }
+
+      .card.light {
+        background: #f0ede8 !important;
+      }
+
+      .location-photo-card,
+      .meeting-card {
+        background: #0a0a0a !important;
+      }
+
+      .meeting-card.light {
+        background: #f0ede8 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <p class="brand">SurgPrep - Student Orientation Guide</p>
+      <h1 class="title">Welcome.</h1>
+    </div>
+    <div class="header-right">
+      <div class="meta-block">
+        <p class="meta-label">Your Facility Location</p>
+        <p class="meta-value">Associated Surgical Center<br>129 W Rand Rd, Arlington Heights, IL 60004</p>
+      </div>
+      <div class="meta-block">
+        <p class="meta-label">Contact</p>
+        <p class="meta-value">Dr. Kane - (773) 865-9088</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <div class="card">
+      <span class="card-number">01</span>
+      <span class="card-label">Overview</span>
+      <h2 class="card-title">About the<br>Facility</h2>
+      <div class="card-body">
+        <p>Associated Surgical Center is a private facility. SurgPrep has been granted access to provide one-on-one surgical training here.</p>
+        <p>Please treat this environment with the professionalism it deserves at all times. You are a guest - act accordingly.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">02</span>
+      <span class="card-label">Arrival</span>
+      <h2 class="card-title">Parking</h2>
+      <div class="card-body">
+        <p>Do not park in the front-row spaces closest to the street - those are reserved for surgeons and staff only.</p>
+        <p>Additional parking is available throughout the remainder of the lot.</p>
+      </div>
+    </div>
+
+    <div class="card light short-left dress-code-card">
+      <span class="card-number">03</span>
+      <span class="card-label">Dress Code</span>
+      <h2 class="card-title">What to<br>Wear</h2>
+      <div class="card-body">
+        <p>You may arrive in regular street clothes. Scrubs will be provided on-site.</p>
+        <p>Clothes and accessories should not be worn under scrubs, including undershirts. As lockers may not be available, it is best to leave jewelry at home, although you may keep your phone in your scrub pockets. Additionally, tuck your waistband into your scrub bottoms, and wear provided shoe and hair covers. Long hair should be tied so that it can fit under hair covers.</p>
+      </div>
+    </div>
+
+    <div class="card tall-right">
+      <span class="card-number">04</span>
+      <span class="card-label">Preparation</span>
+      <h2 class="card-title">What to Know<br>Before You Arrive</h2>
+      <div class="card-body">
+        <ul>
+          <li>Be on time or early. Late arrivals must wait for the next surgical case to begin or until Dr. Kane or Dr. Monarca locates you. You will not enter an OR without being invited.</li>
+          <li>Review scrubbing, gowning, and gloving before your first day. Watch a YouTube video - hands-on instruction will follow, but familiarity helps.</li>
+          <li>Bring a photo ID. A hospital or student ID is acceptable.</li>
+          <li>Lunch is provided daily. Please clean up after yourself.</li>
+          <li>Case assignments are coordinated by Dr. Kane and Dr. Monarca. Not every surgeon accepts students - be patient and professional.</li>
+          <li>Check the following day's schedule each evening. Look up the procedure so you know what to expect going in.</li>
+          <li>Keep documentation on your phone at all times: malpractice insurance and proof of immunizations, including Hepatitis.</li>
+          <li>Log every case you participate in, whether observing or scrubbing. SurgPrep will certify your case log.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card bottom-left">
+      <span class="card-number">05</span>
+      <span class="card-label">A Final Note</span>
+      <h2 class="card-title">Professionalism</h2>
+      <div class="card-body">
+        <p>You are working alongside physicians who have generously opened their OR to you. Treat this as the privilege it is.</p>
+        <p>Be respectful. Be safe. Represent yourself and SurgPrep well.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span class="footer-brand">SurgPrep</span>
+    <span class="footer-note">Associated Surgical Center - Arlington Heights, IL</span>
+  </footer>
+
+  <section class="location-guide">
+    <div class="location-guide-header">
+      <div>
+        <p class="location-guide-kicker">Location Guide</p>
+        <h2 class="location-guide-title">Where to Meet</h2>
+      </div>
+      <p class="location-guide-intro">This second page is set up for arrival photos and a simple meeting flow.</p>
+    </div>
+
+    <div class="location-photo-grid">
+      <article class="location-photo-card">
+        <div class="location-photo-frame">
+          <img src="assets/associated-surgical-center-building-entrance.jpg" alt="Exterior building entrance at Associated Surgical Center" class="location-photo-image">
+        </div>
+        <div class="location-photo-copy">
+          <span class="location-photo-label">Photo 01</span>
+          <h3 class="location-photo-title">Building Entrance</h3>
+          <p class="location-photo-note">Associated Surgical Center is located at 129 West Rand Road, Arlington Heights, IL 60004. Students should enter through the blue-canopy entrance shown above.</p>
+        </div>
+      </article>
+
+      <article class="location-photo-card">
+        <div class="location-photo-frame">
+          <img src="assets/associated-surgical-center-parking-reference.png" alt="Street view of the parking lot entrance at Associated Surgical Center" class="location-photo-image">
+        </div>
+        <div class="location-photo-copy">
+          <span class="location-photo-label">Photo 02</span>
+          <h3 class="location-photo-title">Parking Reference</h3>
+          <p class="location-photo-note">This photo shows the street entrance to the parking area. Students may also enter through the Sun Shui restaurant lot, but should follow all posted signs carefully. Parking spaces near Sun Shui are reserved and should not be used; other marked parking spaces are acceptable.</p>
+        </div>
+      </article>
+
+      <article class="location-photo-card">
+        <div class="location-photo-frame">
+          <img src="assets/associated-surgical-center-lobby.jpg" alt="Lobby waiting area at Associated Surgical Center" class="location-photo-image lobby-photo">
+        </div>
+        <div class="location-photo-copy">
+          <span class="location-photo-label">Photo 03</span>
+          <h3 class="location-photo-title">Lobby</h3>
+          <p class="location-photo-note">After entering the building, students may wait in the downstairs lobby until Dr. Kane or a SurgPrep instructor comes to meet them.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="meeting-grid">
+      <article class="meeting-card">
+        <div class="meeting-card-copy">
+          <span class="card-label">Meeting Instructions</span>
+          <h3 class="meeting-card-title">Student Arrival Flow</h3>
+          <div class="meeting-card-body">
+            <p>Use the photos above as your arrival guide from the parking area to the building entrance and waiting area.</p>
+            <ul>
+              <li>Park in an approved space, then walk to the blue-canopy entrance at Associated Surgical Center.</li>
+              <li>After entering, proceed to the downstairs lobby and remain seated there until Dr. Kane or a SurgPrep instructor comes to meet you.</li>
+              <li>If you are running late or cannot locate the entrance or lobby, contact Dr. Kane at (773) 865-9088.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="meeting-card light">
+        <div class="meeting-card-copy">
+          <span class="card-label">Helpful Details</span>
+          <h3 class="meeting-card-title">Quick Reminders</h3>
+          <div class="meeting-card-body">
+            <p>Plan to arrive a few minutes early so you have time to park, enter through the correct door, and get settled in the lobby before instruction begins.</p>
+            <p>Keep your phone, photo ID, and any required documentation accessible, and be mindful of posted parking signs and staff directions when you arrive.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</body>
+</html>
